@@ -46,6 +46,6 @@ In DEBUG simulator builds only, environment variables support visual inspection 
 - `LULIE_PREVIEW_LARGE_TEXT=1`: simulate XXXL Dynamic Type.
 - `LULIE_PREVIEW_SOLID_PANELS=1`: force the opaque accessibility panel treatment.
 
-Example: prefix `xcrun simctl launch <simulator> com.bjhaid.luma` with `SIMCTL_CHILD_LULIE_PREVIEW_PAGE=1`.
+Example: prefix `xcrun simctl launch <simulator> com.bjhaid.lulie` with `SIMCTL_CHILD_LULIE_PREVIEW_PAGE=1`.
 
 The watchOS simulator reports `simctl ui content_size` and `increase_contrast` unsupported. The preview flags verify layout and the solid fallback; they do not replace real device accessibility testing. Temporary synthetic history is used only in the simulator, with original history restored afterward.

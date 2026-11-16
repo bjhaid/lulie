@@ -22,7 +22,7 @@ final class CycleHistoryTests: XCTestCase {
     func testStartEndAndSymptomsSurviveRepositoryRecreation() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let repository = CycleRepository(url: folder.appendingPathComponent("history.json"), legacyURL: folder.appendingPathComponent("logs.json"))
+        let repository = CycleRepository(url: folder.appendingPathComponent("history.json"))
         var value = try repository.load()
         var period = Period(start: "2026-11-10")
         try value.save(period, today: "2026-11-15")
@@ -143,21 +143,51 @@ final class CycleHistoryTests: XCTestCase {
         XCTAssertNil(CivilDay.date("2026-02-29", calendar: calendar))
     }
 
-    func testLegacyLogsArePreservedWithoutInventingPeriods() throws {
+    func testRetiredFieldsAndStandaloneLogsAreDeletedWithoutChangingPeriods() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let legacyURL = folder.appendingPathComponent("logs.json")
-        let log = DayLog(id: "2026-11-10", flow: .heavy, symptoms: [.cramps])
-        try LogRepository(url: legacyURL).save([log])
-        let originalBytes = try Data(contentsOf: legacyURL)
-        let repository = CycleRepository(url: folder.appendingPathComponent("history.json"), legacyURL: legacyURL)
-        let migrated = try repository.load()
-        XCTAssertEqual(migrated.earlierLogs, [log])
-        XCTAssertTrue(migrated.periods.isEmpty)
-        XCTAssertNil(migrated.prediction())
-        try repository.save(migrated)
-        XCTAssertEqual(try repository.load(), migrated)
-        XCTAssertEqual(try Data(contentsOf: legacyURL), originalBytes)
+        let url = folder.appendingPathComponent("history.json")
+        let retiredURL = folder.appendingPathComponent("logs.json")
+        var expected = CycleHistory()
+        try expected.save(Period(start: "2026-11-10", end: "2026-11-14",
+                                 days: [SymptomDay(id: "2026-11-11", symptoms: [.cramps])]),
+                          today: "2026-11-15")
+        var oldRecord = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(expected)) as? [String: Any])
+        oldRecord["earlierLogs"] = [["id": "2026-10-01", "flow": "Heavy", "symptoms": ["Headache"]]]
+        try JSONSerialization.data(withJSONObject: oldRecord).write(to: url)
+        try Data("retired standalone log".utf8).write(to: retiredURL)
+        let repository = CycleRepository(url: url)
+        XCTAssertEqual(try repository.load(), expected)
+        let saved = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        XCTAssertEqual(Set(saved.keys), Set(["version", "periods"]))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: retiredURL.path))
+        XCTAssertEqual(try repository.load(), expected)
+    }
+
+    func testStandaloneLogsAreDeletedWithoutCreatingPeriodDates() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let retiredURL = folder.appendingPathComponent("logs.json")
+        try Data("retired log, including unreadable content".utf8).write(to: retiredURL)
+        let repository = CycleRepository(url: folder.appendingPathComponent("history.json"))
+        XCTAssertEqual(try repository.load(), CycleHistory())
+        XCTAssertFalse(FileManager.default.fileExists(atPath: retiredURL.path))
+    }
+
+    func testInvalidHistoryStopsCleanupAndRemainsUntouched() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("history.json")
+        let retiredURL = folder.appendingPathComponent("logs.json")
+        let original = Data("unreadable history".utf8)
+        try original.write(to: url)
+        try Data("retired log".utf8).write(to: retiredURL)
+        XCTAssertThrowsError(try CycleRepository(url: url).load())
+        XCTAssertEqual(try Data(contentsOf: url), original)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: retiredURL.path))
     }
 
     func testCorruptOrUnsupportedHistoryIsPreserved() throws {
@@ -165,7 +195,7 @@ final class CycleHistoryTests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let url = folder.appendingPathComponent("history.json")
-        let repository = CycleRepository(url: url, legacyURL: folder.appendingPathComponent("logs.json"))
+        let repository = CycleRepository(url: url)
         for bytes in [Data("damaged history".utf8), Data(#"{"version":999,"periods":[],"earlierLogs":[]}"#.utf8)] {
             try bytes.write(to: url)
             XCTAssertThrowsError(try repository.load())

@@ -21,9 +21,8 @@ final class CycleStore: ObservableObject {
 
     init() {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Luma") // Stable storage location for existing installations.
-        repository = CycleRepository(url: directory.appendingPathComponent("history.json"),
-                                     legacyURL: directory.appendingPathComponent("logs.json"))
+            .appendingPathComponent("Lulie")
+        repository = CycleRepository(url: directory.appendingPathComponent("history.json"))
         do {
             history = try repository.load()
             loaded = true
@@ -644,10 +643,6 @@ struct PeriodHistoryView: BrandedScreen {
                     DateCard(title: period.end == nil ? "Happening now" : "Period", day: period.start, editable: true)
                 }.buttonStyle(.plain)
             }
-            if !store.history.earlierLogs.isEmpty {
-                BrandedNavigationLink { EarlierLogsView() } label: { Text("Earlier prototype logs") }
-                    .buttonStyle(BrandButtonStyle(tint: BrandPalette.blue))
-            }
         }
     }
 }
@@ -727,25 +722,6 @@ struct PeriodDetail: BrandedScreen {
     }
 }
 
-struct EarlierLogsView: BrandedScreen {
-    @EnvironmentObject private var store: CycleStore
-    var screenTitle: String? { "Earlier logs" }
-    var screenContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Your earlier logs are kept here. Add period dates separately for predictions.")
-                .font(.caption).foregroundStyle(.secondary)
-            ForEach(store.history.earlierLogs.sorted { $0.id > $1.id }) { log in
-                VStack(alignment: .leading, spacing: 5) {
-                    DateLabel(title: log.flow == .none ? "No bleeding" : "\(log.flow.rawValue) flow", day: log.id)
-                    Text(log.symptoms.map(\.displayName).sorted().joined(separator: ", ")).font(.caption)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-                .modifier(BrandGlass(tint: BrandPalette.blue))
-            }
-        }
-    }
-}
-
 struct ReminderSettings: BrandedScreen {
     @EnvironmentObject private var reminders: PeriodReminders
     var screenTitle: String? { "Reminders" }
@@ -803,6 +779,6 @@ struct SettingsView: BrandedScreen {
             Text("There is no backup or export yet. Removing Lulie or resetting the Watch can erase your history.")
         }
         Text("About").font(.headline).foregroundStyle(BrandPalette.blue).padding(.top, 6)
-        BrandCard { Text("Lulie · Early prototype") }
+        BrandCard { Text("Lulie") }
     }
 }

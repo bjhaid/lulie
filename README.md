@@ -1,6 +1,6 @@
 # Lulie
 
-A watch-only period logging prototype. No iPhone app, login, network connection, HealthKit access, or specialized sensors are needed for logging.
+A watch-only period tracker. No iPhone app, login, network connection, HealthKit access, or specialized sensors are needed for logging.
 
 ## Compatibility
 
@@ -16,12 +16,12 @@ Deployment target: watchOS 10.0. Intended hardware coverage is Series 4 and late
 - Optional local reminders at **7 a.m.** by default, adjustable in Settings. One notification each day from five days before the estimate through the estimated day (six total), with past notification times skipped. Starting a period cancels remaining reminders; edits and time changes recalculate them.
 - Store records atomically in the app's local Application Support directory.
 - Preserve an unreadable history file and block overwriting it.
-- Preserve earlier prototype flow/symptom logs in a separate history screen without guessing period boundaries from them.
+- Remove retired standalone logs and obsolete saved fields while preserving period dates and daily symptoms.
 - No cloud sync, export, HealthKit integration, or phone companion.
 
 Turn reminders on in **Settings > Reminders** and allow notifications when the Watch asks. With fewer than three starts, Lulie waits for enough history. Notifications are discreet: “A little check-in. Open Lulie when you have a moment.” Their scheduled delivery does not require the app to stay open or the phone to stay connected. Watch notification settings and Focus can affect presentation. The sequence ends on the estimated day rather than repeatedly notifying indefinitely if that date passes.
 
-Data: `Luma/history.json` in Application Support stores periods with inclusive first/last dates and per-day symptoms. The original `Luma/logs.json` remains untouched; its entries are copied into the new history when first saved. The existing storage directory, bundle identifier (`com.bjhaid.luma`), and reminder namespace are retained so the Lulie update preserves saved history, preferences, and existing reminder replacement. No period dates are inferred from old isolated logs. There is no backup/export yet.
+Data: `Lulie/history.json` in Application Support stores periods with inclusive first/last dates and per-day symptoms. The app identifier is `com.bjhaid.lulie`. Retired standalone logs are deleted, and older history files are rewritten without their obsolete log fields. No period dates are inferred from those logs. There is no in-app backup/export yet.
 
 The family selected **Lulie**. Public App Store searches found no exact-title match; registration availability still needs confirmation in App Store Connect.
 
@@ -35,7 +35,7 @@ Family Setup watches do not support direct Xcode development deployment accordin
 
 ### Current physical-device setup
 
-The development Watch runs watchOS 27.0.1, traditionally paired to an iPhone running iOS 27.0.1. Development uses an Apple silicon Mac with Xcode 27.2 and the watchOS 27.2 simulator runtime. Lulie 0.3.3 (build 6) passes 17 core tests and seven style-check tests, builds for simulator and signed physical-device deployment, and has been installed and launched on the physical Watch. Simulator home-screen states were visually inspected. Real notification delivery, full device interaction, minimum-OS operation, and Family Setup operation remain unverified.
+The development Watch runs watchOS 27.0.1, traditionally paired to an iPhone running iOS 27.0.1. Development uses an Apple silicon Mac with Xcode 27.2 and the watchOS 27.2 simulator runtime. Lulie 0.3.4 (build 7) passes 17 core tests and seven style-check tests, builds for simulator and signed physical-device deployment. The preceding build was installed and launched on the physical Watch. Simulator home-screen states were visually inspected. Real notification delivery, full device interaction, minimum-OS operation, and Family Setup operation remain unverified.
 
 The project is generated from `project.yml` with XcodeGen (`brew install xcodegen`, then `xcodegen generate`). The generated Xcode project is included so normal use does not require XcodeGen.
 

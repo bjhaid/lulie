@@ -1,46 +1,8 @@
 import Foundation
 
-enum Flow: String, Codable, CaseIterable, Identifiable {
-    case none = "None", spotting = "Spotting", light = "Light", medium = "Medium", heavy = "Heavy"
-    var id: String { rawValue }
-}
-
 enum Symptom: String, Codable, CaseIterable, Identifiable {
     case cramps = "Cramps", headache = "Headache", fatigue = "Fatigue", bloating = "Bloating"
     var id: String { rawValue }
-}
-
-struct DayLog: Codable, Identifiable, Equatable {
-    // A civil date stays on the same day when the wearer travels across time zones.
-    var id: String
-    var flow: Flow
-    var symptoms: Set<Symptom>
-
-    static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
-    }
-
-    func date(calendar: Calendar = .current) -> Date? {
-        let parts = id.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3 else { return nil }
-        return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
-    }
-}
-
-struct LogRepository {
-    let url: URL
-
-    func load() throws -> [DayLog] {
-        guard FileManager.default.fileExists(atPath: url.path) else { return [] }
-        return try JSONDecoder().decode([DayLog].self, from: Data(contentsOf: url))
-    }
-
-    func save(_ logs: [DayLog]) throws {
-        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let data = try JSONEncoder().encode(logs.sorted { $0.id > $1.id })
-        try data.write(to: url, options: .atomic)
-    }
 }
 
 // Gregorian civil days avoid changing a saved day during travel or daylight saving.
@@ -52,7 +14,8 @@ enum CivilDay {
     }
 
     static func key(_ date: Date, calendar: Calendar = calendar) -> String {
-        DayLog.dayKey(for: date, calendar: calendar)
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
     }
 
     static func date(_ key: String, calendar: Calendar = calendar) -> Date? {
@@ -107,8 +70,6 @@ struct HistoryError: LocalizedError {
 struct CycleHistory: Codable, Equatable {
     var version = 1
     var periods: [Period] = []
-    // Keep original records intact; isolated flow logs cannot establish period boundaries.
-    var earlierLogs: [DayLog] = []
 
     var activePeriod: Period? { periods.first { $0.end == nil } }
 
@@ -168,16 +129,27 @@ struct CycleHistory: Codable, Equatable {
 
 struct CycleRepository {
     let url: URL
-    let legacyURL: URL
 
     func load() throws -> CycleHistory {
+        let manager = FileManager.default
         let history: CycleHistory
-        if FileManager.default.fileExists(atPath: url.path) {
-            history = try JSONDecoder().decode(CycleHistory.self, from: Data(contentsOf: url))
+        if manager.fileExists(atPath: url.path) {
+            let data = try Data(contentsOf: url)
+            history = try JSONDecoder().decode(CycleHistory.self, from: data)
+            try history.validate()
+            // Rewrite older records with only the current schema, dropping retired fields.
+            let fields = try JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:]
+            if Set(fields.keys) != Set(["version", "periods"]) {
+                try save(history)
+            }
         } else {
-            history = CycleHistory(earlierLogs: try LogRepository(url: legacyURL).load())
+            history = CycleHistory()
         }
-        try history.validate()
+        // Retired standalone logs are never imported into the period history.
+        let retiredURL = url.deletingLastPathComponent().appendingPathComponent("logs.json")
+        if manager.fileExists(atPath: retiredURL.path) {
+            try manager.removeItem(at: retiredURL)
+        }
         return history
     }
 
@@ -195,8 +167,7 @@ struct PlannedReminder: Equatable {
 }
 
 enum ReminderPlan {
-    // Stable namespace lets Lulie replace reminders scheduled before the rename.
-    static let prefix = "luma.next-period."
+    static let prefix = "lulie.next-period."
 
     static func make(history: CycleHistory, hour: Int = 7, minute: Int = 0,
                      now: Date = Date(), calendar: Calendar = CivilDay.calendar) -> [PlannedReminder] {
