@@ -1,5 +1,11 @@
 # Lulie
 
+Source code for Lulie, a free Apple Watch period tracker.
+
+For help or feedback, email [roomers_spoked.98@icloud.com](mailto:roomers_spoked.98@icloud.com). See the [support guide](AppStore/Public/README.md) and [privacy policy](PRIVACY.md). Please do not send health records or screenshots of your history in support requests.
+
+Release preparation for version 0.3.4 (build 8) is documented in [AppStore/README.md](AppStore/README.md), including the new App Store distribution scheme, public support/privacy documents, store listing, screenshots, and remaining publication steps. Nothing has been submitted to App Review yet.
+
 A watch-only period tracker. No iPhone app, login, network connection, HealthKit access, or specialized sensors are needed for logging.
 
 ## Compatibility
@@ -23,7 +29,7 @@ Turn reminders on in **Settings > Reminders** and allow notifications when the W
 
 Data: `Lulie/history.json` in Application Support stores periods with inclusive first/last dates and per-day symptoms. The app identifier is `com.bjhaid.lulie`. Retired standalone logs are deleted, and older history files are rewritten without their obsolete log fields. No period dates are inferred from those logs. There is no in-app backup/export yet.
 
-The family selected **Lulie**. Public App Store searches found no exact-title match; registration availability still needs confirmation in App Store Connect.
+The app is named **Lulie**. Its App Store Connect record has been created, and version 0.3.4 (build 8) was uploaded for processing.
 
 See [Design/README.md](Design/README.md) for the applied watchOS design skill, artwork, exact generation prompts, accessibility treatment, and saved simulator previews.
 
@@ -71,4 +77,4 @@ Xcode automatically checks that Watch pages use the shared design system before 
 
 Before public distribution, validate on a real Family Setup Watch: direct installation, launch without phone access, logging, editing past entries, deletion, persistence after app termination and Watch restart, and airplane-mode operation. Also test the smallest screen, large accessibility text, VoiceOver, and the minimum supported watchOS version.
 
-There is no in-app backup or export. App removal, Watch reset, and device loss can cause data loss. Decide on recovery/export before relying on this for long-term records. The app icon is included. Public release still needs a privacy manifest for required-reason APIs (including UserDefaults), a hosted privacy policy and accurate App Store privacy disclosures, store screenshots and metadata, distribution signing, and App Review. A free App Store price still requires Apple Developer Program membership.
+There is no in-app backup or export. App removal, Watch reset, and device loss can cause data loss. Decide on recovery/export before relying on this for long-term records. The app icon is included. The privacy manifest, hosted privacy policy, store screenshots, and distribution signing are prepared, and build 8 is uploaded. Public release still needs completed App Store metadata and privacy disclosures, device acceptance checks, and App Review. A free App Store price still requires Apple Developer Program membership.

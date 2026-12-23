@@ -778,7 +778,39 @@ struct SettingsView: BrandedScreen {
             Text("Your history stays on this Watch. No account or phone app is needed.")
             Text("There is no backup or export yet. Removing Lulie or resetting the Watch can erase your history.")
         }
+        BrandedNavigationLink { PrivacyPolicyView() } label: {
+            Label("Privacy policy", systemImage: "hand.raised")
+        }
+        Text("Support").font(.headline).foregroundStyle(BrandPalette.blue).padding(.top, 6)
+        BrandCard {
+            Text("roomers_spoked.98@icloud.com")
+            Text("Please do not email health records or screenshots of your history.").foregroundStyle(.secondary)
+        }
         Text("About").font(.headline).foregroundStyle(BrandPalette.blue).padding(.top, 6)
         BrandCard { Text("Lulie") }
+    }
+}
+
+struct PrivacyPolicyView: BrandedScreen {
+    var screenTitle: String? { "Privacy policy" }
+    var screenContent: some View {
+        Text("Effective December 23, 2026").font(.caption).foregroundStyle(.secondary)
+        BrandCard {
+            Text("On your Watch").font(.headline)
+            Text("Lulie stores your period dates, optional symptoms, and reminder preferences locally. It uses them on this device to show history, calculate estimates, and schedule optional local notifications.")
+            Text("The app does not upload your records to the developer. It has no account system, advertising, analytics, tracking, third-party SDKs, HealthKit access, or developer-operated server. We do not sell or share your health records.")
+        }
+        BrandCard {
+            Text("Your choices").font(.headline)
+            Text("Edit or delete records in Past periods. Deleting a period also deletes its symptom logs. You can disable reminders in Lulie or revoke notification permission in Watch settings.")
+            Text("Records remain until you delete them or app storage is removed. Removing the app removes its local data. System-managed backups, if any, depend on Apple and your device settings. Lulie has no in-app backup, export, or cloud sync. We cannot access or recover your records.")
+        }
+        BrandCard {
+            Text("Support and external services").font(.headline)
+            Text("If you email support, our email services handle that correspondence. We use your message and reply address to respond. You may request deletion of support correspondence. Please do not send health records or sensitive information.")
+            Text("GitHub handles visits to the public support repository under its privacy policy. Apple handles App Store downloads and system services under its policies and your settings.")
+            Text("We will update this policy and its effective date if our practices change.")
+            Text("Contact: roomers_spoked.98@icloud.com")
+        }
     }
 }

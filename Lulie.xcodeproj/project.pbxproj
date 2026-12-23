@@ -7,13 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A010A010A010A010A010A001 /* Lulie.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DF8C531E464C9C4EDE2648C6 /* Lulie.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A009A009A009A009A009A001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */; };
 		A008A008A008A008A008A001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A008A008A008A008A008A002 /* DesignSystem.swift */; };
 		A007A007A007A007A007A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A007A007A007A007A007A002 /* Assets.xcassets */; };
 		58A9997D52ADC2F3DD85E3E2 /* LulieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A11221AF2FB51DB42A8CCB /* LulieApp.swift */; };
 		B8D86E5CB7AD2A602AF429B3 /* CycleHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9516D44FC22E450CEB5D1AE7 /* CycleHistory.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		A010A010A010A010A010A002 = {isa = PBXContainerItemProxy; containerPortal = AACE5AD3943208FFB6B19277; proxyType = 1; remoteGlobalIDString = 0565F6C7DA26F0482928704E; remoteInfo = Lulie; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A010A010A010A010A010A003 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (A010A010A010A010A010A001 /* Lulie.app in Embed Watch Content */, );
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		A010A010A010A010A010A004 /* Lulie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lulie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A008A008A008A008A008A002 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		A007A007A007A007A007A002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		17A11221AF2FB51DB42A8CCB /* LulieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LulieApp.swift; sourceTree = "<group>"; };
@@ -45,6 +65,7 @@
 				17A11221AF2FB51DB42A8CCB /* LulieApp.swift */,
 				A008A008A008A008A008A002 /* DesignSystem.swift */,
 				A007A007A007A007A007A002 /* Assets.xcassets */,
+				A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Watch;
 			sourceTree = "<group>";
@@ -53,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				DF8C531E464C9C4EDE2648C6 /* Lulie.app */,
+				A010A010A010A010A010A004 /* Lulie.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,6 +90,17 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		A010A010A010A010A010A005 /* LulieStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A010A010A010A010A010A006;
+			buildPhases = (A010A010A010A010A010A007 /* Resources */, A010A010A010A010A010A003 /* Embed Watch Content */, );
+			buildRules = ();
+			dependencies = (A010A010A010A010A010A008, );
+			name = LulieStore;
+			productName = Lulie;
+			productReference = A010A010A010A010A010A004;
+			productType = "com.apple.product-type.application.watchapp2-container";
+		};
 		0565F6C7DA26F0482928704E /* Lulie */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 39082DED094B543B7F177A5B /* Build configuration list for PBXNativeTarget "Lulie" */;
@@ -100,6 +133,10 @@
 						DevelopmentTeam = Q2XF2TLZ4Y;
 						ProvisioningStyle = Automatic;
 					};
+					A010A010A010A010A010A005 = {
+						DevelopmentTeam = Q2XF2TLZ4Y;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = DEFB5A06B29D6BCD602A2291 /* Build configuration list for PBXProject "Lulie" */;
@@ -117,15 +154,20 @@
 			projectRoot = "";
 			targets = (
 				0565F6C7DA26F0482928704E /* Lulie */,
+				A010A010A010A010A010A005 /* LulieStore */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A010A010A010A010A010A007 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A007A007A007A007A007A003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A007A007A007A007A007A001 /* Assets.xcassets in Resources */,);
+			files = (
+				A007A007A007A007A007A001 /* Assets.xcassets in Resources */,
+				A009A009A009A009A009A001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
@@ -162,13 +204,56 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		A010A010A010A010A010A008 = {isa = PBXTargetDependency; target = 0565F6C7DA26F0482928704E; targetProxy = A010A010A010A010A010A002; };
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		A010A010A010A010A010A009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid;
+				PRODUCT_NAME = Lulie;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A010A010A010A010A010A010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid;
+				PRODUCT_NAME = Lulie;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		1882B0980A47A72FB926BD6B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
@@ -306,7 +391,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
@@ -323,6 +408,12 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A010A010A010A010A010A006 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A010A010A010A010A010A009 /* Debug */, A010A010A010A010A010A010 /* Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		39082DED094B543B7F177A5B /* Build configuration list for PBXNativeTarget "Lulie" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

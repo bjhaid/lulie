@@ -25,11 +25,36 @@ targets:
         INFOPLIST_KEY_WKWatchOnly: YES
         SWIFT_VERSION: '5.0'
         MARKETING_VERSION: '0.3.4'
-        CURRENT_PROJECT_VERSION: 7
+        CURRENT_PROJECT_VERSION: 8
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+        DEVELOPMENT_TEAM: Q2XF2TLZ4Y
+  LulieStore:
+    type: application.watchapp2-container
+    platform: iOS
+    deploymentTarget: '17.0'
+    dependencies:
+      - target: Lulie
+        embed: true
+    settings:
+      base:
+        PRODUCT_NAME: Lulie
+        PRODUCT_BUNDLE_IDENTIFIER: com.bjhaid
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Lulie
+        MARKETING_VERSION: '0.3.4'
+        CURRENT_PROJECT_VERSION: 8
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q2XF2TLZ4Y
+        SKIP_INSTALL: NO
 schemes:
   Lulie:
     build:
       targets:
         Lulie: all
+  Lulie-AppStore:
+    build:
+      targets:
+        LulieStore: all
+    archive:
+      config: Release
