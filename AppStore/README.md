@@ -1,6 +1,6 @@
 # Lulie release preparation
 
-Updated December 30, 2026. Build 8 was submitted and Apple requested additional information under Guideline 2.1. Build 12 fixes the startup timeout observed after upgrading the development Watch to watchOS 27.3.1. The [startup validation record](StartupValidation.md) distinguishes physical observations from simulator checks. Build 12 archives successfully but has not been uploaded or resubmitted.
+Updated December 30, 2026. Build 8 was submitted and Apple requested additional information under Guideline 2.1. Build 12 fixes the startup timeout observed after upgrading the development Watch to watchOS 27.3.1. The [startup validation record](StartupValidation.md) distinguishes physical observations from simulator checks. Build 12 was uploaded December 30, validated by Apple, and selected for store version 1.0. The current physical-device recording is linked in App Review Notes. An additional clip showing a visible launch and successful saves is still needed before resubmission.
 
 ## Ready
 
@@ -17,8 +17,8 @@ Updated December 30, 2026. Build 8 was submitted and Apple requested additional 
 
 ## Remaining
 
-1. Complete the physical-device acceptance flow in [startup validation](StartupValidation.md), and capture a new demonstration on the updated Watch. The earlier recording predates the OS update and startup correction.
-2. Upload the validated replacement build, select it for the existing App Store version, and update App Review Notes with the current recording and all seven requested answers. The existing App Store version is 1.0; build 8 previously had a binary marketing version of 0.3.4.
+1. Complete the remaining physical-device acceptance flow in [startup validation](StartupValidation.md). The new December 30 recording demonstrates date/year pickers, history/deletion, Settings, and Reminders on the updated Watch. Supply a short additional clip showing launch from the Watch app list and successful period/symptom saves.
+2. Build 12 is uploaded, VALID, and selected. App Review Notes contain all seven requested answers and the current recording link, with the remaining recording gap stated explicitly. Add the additional clip when verified. The existing store version remains 1.0; the binary marketing version is 0.3.4.
 3. Reply to Apple's information request and resubmit once the evidence and physical checks are complete. The app remains free. Public support and privacy URLs stay unchanged.
 
 Apple has already received build 8; do not upload it again. Physical notification delivery, minimum-OS operation, and Family Setup operation remain unverified. Do not advertise those as tested.

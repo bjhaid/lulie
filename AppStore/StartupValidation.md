@@ -13,11 +13,12 @@ This isolates the view arrangement that triggered the observed failure. It does 
 ## Checks
 
 - Physical Watch: build 11 remained running with the same process at 5, 26, and 40 seconds; the wearer confirmed it stays open. Release build 12 was subsequently installed and observed running.
+- New physical-device recording: the December 30 clip demonstrates responsive date/year pickers, history/detail, a deletion confirmation and return to history, Settings, and Reminders on watchOS 27.3.1. Expected overlapping-date alerts are visible. It does not show launching from the Watch app list or successful new period/symptom saves; those remain to be recorded.
 - Physical UI automation: blocked before tests began by the system authentication step. Removed the UI test helper after repeated disappearing passcode prompts. Do not count either attempt as a passing navigation test.
 - Simulator navigation: all three UI tests passed on the 46mm Series 12 simulator (watchOS 27.2): cold launch/relaunch/resume; period, date, year, symptom, history, edit, deletion, and past-period flows; Forecast, Settings, Privacy, and both Reminders entry points.
 - Small-screen, large-text navigation: the combined UI journey passed on the 40mm SE 3 simulator (watchOS 27.2), with `.xxxLarge` text. It exercised the same editors, history, deletion confirmation, Forecast, Settings, Privacy, and Reminders.
 - Core and style checks: all 17 core tests and all seven style-check tests passed. The prebuild Watch style guard and `git diff --check` also passed.
-- Distribution: build 12 archives successfully with the original container and Watch identifiers, matching version/build values, and the privacy manifest embedded. It has not been uploaded or resubmitted. The Release binary contains neither UI-test session hooks nor temporary diagnostic routing.
+- Distribution: build 12 archives successfully with the original container and Watch identifiers, matching version/build values, and the privacy manifest embedded. Apple validated the upload and build 12 is now selected for store version 1.0. It has not been resubmitted. The Release binary contains neither UI-test session hooks nor temporary diagnostic routing.
 
 Raw crash reports, screenshots, test result bundles, and personal device details remain under ignored `DerivedData/CrashDiagnostics/`.
 
