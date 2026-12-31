@@ -13,7 +13,7 @@ This isolates the view arrangement that triggered the observed failure. It does 
 ## Checks
 
 - Physical Watch: build 11 remained running with the same process at 5, 26, and 40 seconds; the wearer confirmed it stays open. Release build 12 was subsequently installed and observed running.
-- New physical-device recording: the December 30 clip demonstrates responsive date/year pickers, history/detail, a deletion confirmation and return to history, Settings, and Reminders on watchOS 27.3.1. Expected overlapping-date alerts are visible. It does not show launching from the Watch app list or successful new period/symptom saves; those remain to be recorded.
+- New physical-device recording: the December 30 clip demonstrates responsive date/year pickers, history/detail, a deletion confirmation and return to history, Settings, and Reminders on watchOS 27.3.1. Expected overlapping-date alerts are visible. A later 67-second physical recording closes those gaps: About shows watchOS 27.3.1 and the Apple Watch Ultra 4 model, the app opens from its launcher around 00:18–00:19, symptoms show Saved by 00:38, the end date is saved by 00:42, and the completed entry is viewed in history afterward. Both recording links and timestamps are saved privately in App Review Notes.
 - Physical UI automation: blocked before tests began by the system authentication step. Removed the UI test helper after repeated disappearing passcode prompts. Do not count either attempt as a passing navigation test.
 - Simulator navigation: all three UI tests passed on the 46mm Series 12 simulator (watchOS 27.2): cold launch/relaunch/resume; period, date, year, symptom, history, edit, deletion, and past-period flows; Forecast, Settings, Privacy, and both Reminders entry points.
 - Small-screen, large-text navigation: the combined UI journey passed on the 40mm SE 3 simulator (watchOS 27.2), with `.xxxLarge` text. It exercised the same editors, history, deletion confirmation, Forecast, Settings, Privacy, and Reminders.
@@ -32,4 +32,4 @@ Use the regular Release build, without the UI test helper. Keep each screen resp
 4. Settings, scroll through Privacy, open and close Reminders from both entry points, and adjust reminder time if desired.
 5. Wrist down/up: private information stays hidden when dimmed and the screen recovers when active.
 
-Record the current physical-device flow for Apple's information request. Simulator checks do not establish real notification delivery, minimum-OS operation, every device model, or Family Setup behavior.
+The current physical-device flow has been recorded and verified for Apple's information request. The reviewer-thread reply and resubmission remain outstanding. Simulator checks do not establish real notification delivery, minimum-OS operation, every device model, or Family Setup behavior.

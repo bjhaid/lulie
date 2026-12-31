@@ -1,6 +1,6 @@
 # Lulie release preparation
 
-Updated December 30, 2026. Build 8 was submitted and Apple requested additional information under Guideline 2.1. Build 12 fixes the startup timeout observed after upgrading the development Watch to watchOS 27.3.1. The [startup validation record](StartupValidation.md) distinguishes physical observations from simulator checks. Build 12 was uploaded December 30, validated by Apple, and selected for store version 1.0. The current physical-device recording is linked in App Review Notes. An additional clip showing a visible launch and successful saves is still needed before resubmission.
+Updated December 30, 2026. Build 8 was submitted and Apple requested additional information under Guideline 2.1. Build 12 fixes the startup timeout observed after upgrading the development Watch to watchOS 27.3.1. The [startup validation record](StartupValidation.md) distinguishes physical observations from simulator checks. Build 12 was uploaded December 30, validated by Apple, and selected for store version 1.0. The physical-device recordings are verified and linked in App Review Notes, including visible launch, successful period/symptom saves, an end-date save, and saved history. All seven requested answers are saved. The reviewer-thread reply and resubmission remain to be completed in App Store Connect.
 
 ## Ready
 
@@ -17,8 +17,8 @@ Updated December 30, 2026. Build 8 was submitted and Apple requested additional 
 
 ## Remaining
 
-1. Complete the remaining physical-device acceptance flow in [startup validation](StartupValidation.md). The new December 30 recording demonstrates date/year pickers, history/deletion, Settings, and Reminders on the updated Watch. Supply a short additional clip showing launch from the Watch app list and successful period/symptom saves.
-2. Build 12 is uploaded, VALID, and selected. App Review Notes contain all seven requested answers and the current recording link, with the remaining recording gap stated explicitly. Add the additional clip when verified. The existing store version remains 1.0; the binary marketing version is 0.3.4.
+1. The physical recordings now cover the requested normal tracking flow on watchOS 27.3.1, including visible launch and successful saves. See [startup validation](StartupValidation.md) for the verified coverage and remaining non-demonstrated checks.
+2. Build 12 is uploaded, VALID, and selected. App Review Notes contain all seven requested answers, the verified primary recording, a supporting recording, and useful timestamps. The existing store version remains 1.0; the binary marketing version is 0.3.4.
 3. Reply to Apple's information request and resubmit once the evidence and physical checks are complete. The app remains free. Public support and privacy URLs stay unchanged.
 
 Apple has already received build 8; do not upload it again. Physical notification delivery, minimum-OS operation, and Family Setup operation remain unverified. Do not advertise those as tested.
