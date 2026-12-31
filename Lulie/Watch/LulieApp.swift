@@ -20,6 +20,18 @@ final class CycleStore: ObservableObject {
     private let repository: CycleRepository
 
     init() {
+        #if DEBUG
+        if UITestSupport.enabled {
+            do {
+                repository = try UITestSupport.repository()!
+                history = try repository.load()
+                loaded = true
+            } catch {
+                fatalError("Could not prepare isolated UI test history: \(error)")
+            }
+            return
+        }
+        #endif
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Lulie")
         repository = CycleRepository(url: directory.appendingPathComponent("history.json"))
@@ -72,18 +84,31 @@ final class PeriodReminders: ObservableObject {
     @Published private(set) var status = ""
     @Published private(set) var requestingPermission = false
     private let center = UNUserNotificationCenter.current()
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private var history: CycleHistory?
     private var revision = 0
     private var refreshing = false
 
     init() {
-        enabled = UserDefaults.standard.bool(forKey: "periodRemindersEnabled")
-        hour = UserDefaults.standard.object(forKey: "periodReminderHour") as? Int ?? 7
-        minute = UserDefaults.standard.integer(forKey: "periodReminderMinute")
+        #if DEBUG
+        defaults = UITestSupport.defaults ?? .standard
+        #else
+        defaults = .standard
+        #endif
+        enabled = defaults.bool(forKey: "periodRemindersEnabled")
+        hour = defaults.object(forKey: "periodReminderHour") as? Int ?? 7
+        minute = defaults.integer(forKey: "periodReminderMinute")
     }
 
     func setEnabled(_ value: Bool) async {
+        #if DEBUG
+        if UITestSupport.enabled {
+            enabled = value
+            defaults.set(value, forKey: "periodRemindersEnabled")
+            refresh(history)
+            return
+        }
+        #endif
         guard !requestingPermission else { return }
         requestingPermission = true
         defer { requestingPermission = false }
@@ -113,6 +138,12 @@ final class PeriodReminders: ObservableObject {
 
     func refresh(_ history: CycleHistory?) {
         self.history = history
+        #if DEBUG
+        if UITestSupport.enabled {
+            status = enabled ? "UI test reminders enabled (no notifications scheduled)." : "Off"
+            return
+        }
+        #endif
         revision += 1
         guard !refreshing else { return }
         refreshing = true
@@ -239,6 +270,9 @@ struct HomeView: BrandedScreen {
     var screenLayout: BrandScreenLayout { .fill }
     var screenContent: some View {
             ZStack {
+                // The pager owns sizing for Today and Forecast. Nesting vertical
+                // scroll containers here stalled scene creation on watchOS 27.3.1.
+                // Keep the scrollable Tools page last.
                 TabView(selection: $page) {
                     TodayPage(today: today).tag(0)
                     ForecastPage(today: today).tag(1)
@@ -268,46 +302,44 @@ struct TodayPage: BrandedScreen {
 
     var screenLayout: BrandScreenLayout { .fill }
     var screenContent: some View {
-        GeometryReader { geometry in
-            BrandScroll(alignment: .center, verticalInset: 2, minimumHeight: geometry.size.height) {
-                VStack(spacing: 6) {
-                    if let period = store.history.activePeriod {
-                        HStack(spacing: 8) {
-                            CompanionMark(size: 40)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Day \(max(1, (CivilDay.distance(from: period.start, to: today) ?? 0) + 1))")
-                                    .font(.system(.title3, design: .rounded, weight: .bold))
-                                if period.days.contains(where: { $0.id == today }) {
-                                    Label("Saved", systemImage: "checkmark.circle.fill")
-                                        .font(.caption).foregroundStyle(BrandPalette.blue)
-                                        .accessibilityLabel("Symptoms saved today")
-                                } else {
-                                    Text("How you feel")
-                                        .font(.caption).foregroundStyle(BrandPalette.blue)
-                                }
-                            }
-                        }.privacySensitive()
-                        BrandedNavigationLink {
-                            SymptomsEditor(periodID: period.id, day: today)
-                        } label: { Label("Symptoms", systemImage: "heart.fill") }
-                            .buttonStyle(BrandButtonStyle(tint: BrandPalette.blue))
-                        BrandedNavigationLink {
-                            PeriodEditor(period: period, ending: true)
-                        } label: { Label("End period", systemImage: "checkmark.circle") }
-                            .buttonStyle(BrandButtonStyle())
-                    } else {
-                        CompanionMark(size: 64)
-                        Text("Here for you.")
-                            .font(.system(.headline, design: .rounded))
-                            .foregroundStyle(BrandPalette.blue)
-                        BrandedNavigationLink {
-                            PeriodEditor(period: Period(start: today))
-                        } label: { Label("Start period", systemImage: "plus") }
-                            .buttonStyle(BrandButtonStyle())
+        VStack(spacing: 6) {
+            if let period = store.history.activePeriod {
+                HStack(spacing: 8) {
+                    CompanionMark(size: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Day \(max(1, (CivilDay.distance(from: period.start, to: today) ?? 0) + 1))")
+                            .font(.system(.title3, design: .rounded, weight: .bold))
+                        if period.days.contains(where: { $0.id == today }) {
+                            Label("Saved", systemImage: "checkmark.circle.fill")
+                                .font(.caption).foregroundStyle(BrandPalette.blue)
+                                .accessibilityLabel("Symptoms saved today")
+                        } else {
+                            Text("How you feel")
+                                .font(.caption).foregroundStyle(BrandPalette.blue)
+                        }
                     }
-                }
+                }.privacySensitive()
+                BrandedNavigationLink {
+                    SymptomsEditor(periodID: period.id, day: today)
+                } label: { Label("Symptoms", systemImage: "heart.fill") }
+                    .buttonStyle(BrandButtonStyle(tint: BrandPalette.blue))
+                BrandedNavigationLink {
+                    PeriodEditor(period: period, ending: true)
+                } label: { Label("End period", systemImage: "checkmark.circle") }
+                    .buttonStyle(BrandButtonStyle())
+            } else {
+                CompanionMark(size: 64)
+                Text("Here for you.")
+                    .font(.system(.headline, design: .rounded))
+                    .foregroundStyle(BrandPalette.blue)
+                BrandedNavigationLink {
+                    PeriodEditor(period: Period(start: today))
+                } label: { Label("Start period", systemImage: "plus") }
+                    .buttonStyle(BrandButtonStyle())
             }
         }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 10)
     }
 }
 
@@ -317,47 +349,45 @@ struct ForecastPage: BrandedScreen {
 
     var screenLayout: BrandScreenLayout { .fill }
     var screenContent: some View {
-        GeometryReader { geometry in
-            BrandScroll(alignment: .center, verticalInset: 8, minimumHeight: geometry.size.height) {
-                VStack(spacing: 10) {
-                    Label("Next period", systemImage: "sparkles")
-                        .font(.system(.body, design: .rounded, weight: .semibold))
+        VStack(spacing: 10) {
+            Label("Next period", systemImage: "sparkles")
+                .font(.system(.body, design: .rounded, weight: .semibold))
+                .foregroundStyle(BrandPalette.blue)
+            if let prediction = store.history.prediction(), let date = CivilDay.date(prediction.day) {
+                VStack(spacing: 3) {
+                    Text(prediction.day < today ? "Last estimate" : "Around")
+                        .font(.caption).foregroundStyle(.white.opacity(0.85))
+                    Text(date, format: .dateTime.month(.abbreviated).day())
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(BrandPalette.blue)
-                    if let prediction = store.history.prediction(), let date = CivilDay.date(prediction.day) {
-                        VStack(spacing: 3) {
-                            Text(prediction.day < today ? "Last estimate" : "Around")
-                                .font(.caption).foregroundStyle(.white.opacity(0.85))
-                            Text(date, format: .dateTime.month(.abbreviated).day())
-                                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                                .foregroundStyle(BrandPalette.blue)
-                                .minimumScaleFactor(0.75)
-                            Text("Dates can vary.")
-                                .font(.caption).foregroundStyle(.white.opacity(0.85))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .modifier(BrandGlass(tint: BrandPalette.blue))
-                        .privacySensitive()
-                    } else {
-                        HStack(spacing: 12) {
-                            ForEach(0..<3) { index in
-                                Image(systemName: index < store.history.periods.count ? "heart.fill" : "heart")
-                                    .font(.title3)
-                                    .foregroundStyle(index < store.history.periods.count ? BrandPalette.pink : BrandPalette.blue)
-                            }
-                        }
-                        .padding(.vertical, 8)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(min(3, store.history.periods.count)) of 3 period starts saved")
-                        Text("Getting to know you")
-                            .font(.system(.headline, design: .rounded))
-                        Text("An estimate after 3 starts.")
-                            .font(.caption).foregroundStyle(.secondary)
+                        .minimumScaleFactor(0.75)
+                    Text("Dates can vary.")
+                        .font(.caption).foregroundStyle(.white.opacity(0.85))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .modifier(BrandGlass(tint: BrandPalette.blue))
+                .privacySensitive()
+            } else {
+                HStack(spacing: 12) {
+                    ForEach(0..<3) { index in
+                        Image(systemName: index < store.history.periods.count ? "heart.fill" : "heart")
+                            .font(.title3)
+                            .foregroundStyle(index < store.history.periods.count ? BrandPalette.pink : BrandPalette.blue)
                     }
                 }
-                .multilineTextAlignment(.center)
+                .padding(.vertical, 8)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(min(3, store.history.periods.count)) of 3 period starts saved")
+                Text("Getting to know you")
+                    .font(.system(.headline, design: .rounded))
+                Text("An estimate after 3 starts.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 10)
     }
 }
 

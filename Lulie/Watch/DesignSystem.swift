@@ -197,14 +197,13 @@ struct BrandScroll<Content: View>: View {
     var alignment: HorizontalAlignment = .leading
     var spacing: CGFloat = 10
     var verticalInset: CGFloat = 10
-    var minimumHeight: CGFloat? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
         ScrollView {
             VStack(alignment: alignment, spacing: spacing) { content }
                 .padding(.horizontal, 10).padding(.vertical, verticalInset)
-                .frame(maxWidth: .infinity, minHeight: minimumHeight)
+                .frame(maxWidth: .infinity)
         }
     }
 }

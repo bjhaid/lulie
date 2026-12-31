@@ -4,7 +4,7 @@ Source code for Lulie, a free Apple Watch period tracker.
 
 For help or feedback, email [roomers_spoked.98@icloud.com](mailto:roomers_spoked.98@icloud.com). See the [support guide](AppStore/Public/README.md) and [privacy policy](PRIVACY.md). Please do not send health records or screenshots of your history in support requests.
 
-Release preparation for version 0.3.4 (build 8) is documented in [AppStore/README.md](AppStore/README.md), including the new App Store distribution scheme, public support/privacy documents, store listing, screenshots, and remaining publication steps. Nothing has been submitted to App Review yet.
+Release preparation is documented in [AppStore/README.md](AppStore/README.md). Apple requested additional review information for the submitted build 8. Build 12 fixes a startup layout timeout observed after the development Watch upgraded to watchOS 27.3.1; see [startup validation](AppStore/StartupValidation.md).
 
 A watch-only period tracker. No iPhone app, login, network connection, HealthKit access, or specialized sensors are needed for logging.
 
@@ -41,7 +41,7 @@ Family Setup watches do not support direct Xcode development deployment accordin
 
 ### Current physical-device setup
 
-The development Watch runs watchOS 27.0.1, traditionally paired to an iPhone running iOS 27.0.1. Development uses an Apple silicon Mac with Xcode 27.2 and the watchOS 27.2 simulator runtime. Lulie 0.3.4 (build 7) passes 17 core tests and seven style-check tests, builds for simulator and signed physical-device deployment. The preceding build was installed and launched on the physical Watch. Simulator home-screen states were visually inspected. Real notification delivery, full device interaction, minimum-OS operation, and Family Setup operation remain unverified.
+The development Watch runs watchOS 27.3.1, traditionally paired to an iPhone running iOS 27.2.1. Development uses an Apple silicon Mac with Xcode 27.2 and the watchOS 27.2 simulator runtime. Build 12 is installed on the Watch, and the wearer confirmed the corrected home layout stays open. Full physical navigation testing remains manual because the UI test runner could not complete device authentication. See [startup validation](AppStore/StartupValidation.md) for automated screen coverage and remaining checks. Real notification delivery, minimum-OS operation, and Family Setup operation remain unverified.
 
 The project is generated from `project.yml` with XcodeGen (`brew install xcodegen`, then `xcodegen generate`). The generated Xcode project is included so normal use does not require XcodeGen.
 
@@ -73,8 +73,17 @@ python3 -B -m unittest discover -s Tests/StyleChecks -v
 
 Xcode automatically checks that Watch pages use the shared design system before building.
 
+Run the Watch UI journeys using the `Lulie-UI` scheme (select a Watch simulator in Xcode), or:
+
+```sh
+xcodebuild -project Lulie.xcodeproj -scheme Lulie-UI \
+  -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)' test
+```
+
+The UI tests cover launch/resume, top-level paging, period and date editors, symptoms, history, deletion, Settings, Privacy, and Reminders. Test-only sessions use separate sample history files and preferences and suppress notification scheduling. They are compiled out of Release builds. Test results must be distinguished from physical-device acceptance checks.
+
 ## Device acceptance checks
 
 Before public distribution, validate on a real Family Setup Watch: direct installation, launch without phone access, logging, editing past entries, deletion, persistence after app termination and Watch restart, and airplane-mode operation. Also test the smallest screen, large accessibility text, VoiceOver, and the minimum supported watchOS version.
 
-There is no in-app backup or export. App removal, Watch reset, and device loss can cause data loss. Decide on recovery/export before relying on this for long-term records. The app icon is included. The privacy manifest, hosted privacy policy, store screenshots, and distribution signing are prepared, and build 8 is uploaded. Public release still needs completed App Store metadata and privacy disclosures, device acceptance checks, and App Review. A free App Store price still requires Apple Developer Program membership.
+There is no in-app backup or export. App removal, Watch reset, and device loss can cause data loss. Decide on recovery/export before relying on this for long-term records. The app icon is included. The privacy manifest, hosted privacy policy, store screenshots, and distribution signing are prepared, and build 8 is uploaded. Public release still needs the updated physical-device demonstration, the requested review information, remaining device acceptance checks, and App Review approval. A free App Store price still requires Apple Developer Program membership.

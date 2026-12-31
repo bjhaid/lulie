@@ -25,11 +25,26 @@ targets:
         INFOPLIST_KEY_WKWatchOnly: YES
         SWIFT_VERSION: '5.0'
         MARKETING_VERSION: '0.3.4'
-        CURRENT_PROJECT_VERSION: 8
+        CURRENT_PROJECT_VERSION: 12
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
         DEVELOPMENT_TEAM: Q2XF2TLZ4Y
+  LulieUITests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [Tests/WatchUI]
+    dependencies:
+      - target: Lulie
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bjhaid.lulie.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: Q2XF2TLZ4Y
+        TEST_TARGET_NAME: Lulie
   LulieStore:
+    productName: Lulie
     type: application.watchapp2-container
     platform: iOS
     deploymentTarget: '17.0'
@@ -43,7 +58,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Lulie
         MARKETING_VERSION: '0.3.4'
-        CURRENT_PROJECT_VERSION: 8
+        CURRENT_PROJECT_VERSION: 12
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q2XF2TLZ4Y
         SKIP_INSTALL: NO
@@ -58,3 +73,10 @@ schemes:
         LulieStore: all
     archive:
       config: Release
+  Lulie-UI:
+    build:
+      targets:
+        Lulie: all
+        LulieUITests: [test]
+    test:
+      targets: [LulieUITests]

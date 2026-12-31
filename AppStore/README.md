@@ -1,6 +1,6 @@
 # Lulie release preparation
 
-Prepared December 23, 2026. Support documents are publicly hosted on GitHub. Version 0.3.4, build 8 was uploaded successfully at 15:22:49 America/Chicago on December 23, 2026. Apple reported that the uploaded package is processing. It has not been submitted to App Review.
+Updated December 30, 2026. Build 8 was submitted and Apple requested additional information under Guideline 2.1. Build 12 fixes the startup timeout observed after upgrading the development Watch to watchOS 27.3.1. The [startup validation record](StartupValidation.md) distinguishes physical observations from simulator checks. Build 12 archives successfully but has not been uploaded or resubmitted.
 
 ## Ready
 
@@ -17,24 +17,24 @@ Prepared December 23, 2026. Support documents are publicly hosted on GitHub. Ver
 
 ## Remaining
 
-1. GitHub publication is complete. Copy the verified public support and privacy URLs from `listing.md` into App Store Connect.
-2. The user created the App Store Connect record and selected Full Access. Apple recognizes `com.bjhaid`, and the upload retry succeeded. Do not upload build 8 again. The log is `/tmp/lulie-appstore-upload-retry.log`. The Watch identifier stays `com.bjhaid.lulie`.
-3. Set the price to Free; add the listing, Watch screenshots, support and privacy URLs, privacy answers, accurate age-rating answers, availability, and private App Review contact name/phone. Complete Apple's export compliance questions accurately.
-4. Complete relevant device acceptance checks in the main README. Prior work did not verify real notification delivery, the minimum watchOS version, full device interaction, or Family Setup operation. Do not advertise those as tested.
-5. Build 8 is uploaded. Wait for Apple processing, select the processed build for the matching version, and submit to App Review after the required metadata is complete. The user prefers to complete the remaining steps directly in the App Store Connect website using guided instructions. No API key is needed for that route. Use the prepared listing, public URLs, and Watch screenshots. If the new version page defaults to 1.0, change its Version field to 0.3.4 to match build 8. Fill in the private review contact, choose the processed build, complete pricing/privacy/age-rating and required account declarations, then Add for Review and Submit for Review. Publication can be automatic after approval or manual, as chosen by the user.
+1. Complete the physical-device acceptance flow in [startup validation](StartupValidation.md), and capture a new demonstration on the updated Watch. The earlier recording predates the OS update and startup correction.
+2. Upload the validated replacement build, select it for the existing App Store version, and update App Review Notes with the current recording and all seven requested answers. The existing App Store version is 1.0; build 8 previously had a binary marketing version of 0.3.4.
+3. Reply to Apple's information request and resubmit once the evidence and physical checks are complete. The app remains free. Public support and privacy URLs stay unchanged.
+
+Apple has already received build 8; do not upload it again. Physical notification delivery, minimum-OS operation, and Family Setup operation remain unverified. Do not advertise those as tested.
 
 ## Rebuild
 
 ```sh
 xcodebuild -project Lulie.xcodeproj -scheme Lulie-AppStore \
   -configuration Release -destination 'generic/platform=iOS' \
-  -archivePath DerivedData/Release/Lulie-Build8.xcarchive \
+  -archivePath DerivedData/Release/Lulie-Build12.xcarchive \
   -allowProvisioningUpdates archive
 
 xcodebuild -exportArchive \
-  -archivePath DerivedData/Release/Lulie-Build8.xcarchive \
+  -archivePath DerivedData/Release/Lulie-Build12.xcarchive \
   -exportOptionsPlist AppStore/ExportOptions.plist \
-  -exportPath DerivedData/Release/AppStore-Build8 \
+  -exportPath DerivedData/Release/AppStore-Build12 \
   -allowProvisioningUpdates
 ```
 

@@ -7,82 +7,114 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A010A010A010A010A010A001 /* Lulie.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DF8C531E464C9C4EDE2648C6 /* Lulie.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		A009A009A009A009A009A001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */; };
-		A008A008A008A008A008A001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A008A008A008A008A008A002 /* DesignSystem.swift */; };
-		A007A007A007A007A007A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A007A007A007A007A007A002 /* Assets.xcassets */; };
-		58A9997D52ADC2F3DD85E3E2 /* LulieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A11221AF2FB51DB42A8CCB /* LulieApp.swift */; };
-		B8D86E5CB7AD2A602AF429B3 /* CycleHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9516D44FC22E450CEB5D1AE7 /* CycleHistory.swift */; };
+		1E097D73DDC3046DB401BE7C /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD75ED9F3BB991EE3CE8A39 /* NavigationTests.swift */; };
+		4E942AB7680FC3F94972635F /* Lulie.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2BDA96ACDE3BA4985F5C7CAB /* Lulie.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		58A56AC3F5440B8FD8715E9F /* CycleHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA02A70A06463D9763C549F5 /* CycleHistory.swift */; };
+		6EA64ABCCA016F7B1E7DAFE5 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3D2DC112BAA96564F1103F /* DesignSystem.swift */; };
+		878FF4CFB4F68DC725BE2B7E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54EC122016ECB8BCB3A64923 /* Assets.xcassets */; };
+		BB39C516437C880F08C470A9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F47B9BE8CB4C427165A52588 /* PrivacyInfo.xcprivacy */; };
+		CB03AA995028C554F150D7E0 /* LulieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833D85702A54FC2DCFA363FB /* LulieApp.swift */; };
+		DD0250F7C1EF76FE0362E4C2 /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88345F4D5957EC0807DA0F21 /* UITestSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		A010A010A010A010A010A002 = {isa = PBXContainerItemProxy; containerPortal = AACE5AD3943208FFB6B19277; proxyType = 1; remoteGlobalIDString = 0565F6C7DA26F0482928704E; remoteInfo = Lulie; };
+		3D2C0E6BCDAE4E1E68A145EB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DDAC1E862B741443EB81E503 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4487AC61A7C0ECA7C6EADD74;
+			remoteInfo = Lulie;
+		};
+		59475CE29B2A22BE9D8405C2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DDAC1E862B741443EB81E503 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4487AC61A7C0ECA7C6EADD74;
+			remoteInfo = Lulie;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		A010A010A010A010A010A003 /* Embed Watch Content */ = {
+		52D7D2B412FFF09BFAF62000 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
-			files = (A010A010A010A010A010A001 /* Lulie.app in Embed Watch Content */, );
+			files = (
+				4E942AB7680FC3F94972635F /* Lulie.app in Embed Watch Content */,
+			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A010A010A010A010A010A004 /* Lulie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lulie.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		A008A008A008A008A008A002 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
-		A007A007A007A007A007A002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		17A11221AF2FB51DB42A8CCB /* LulieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LulieApp.swift; sourceTree = "<group>"; };
-		9516D44FC22E450CEB5D1AE7 /* CycleHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleHistory.swift; sourceTree = "<group>"; };
-		DF8C531E464C9C4EDE2648C6 /* Lulie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lulie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1FD75ED9F3BB991EE3CE8A39 /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTests.swift; sourceTree = "<group>"; };
+		2BDA96ACDE3BA4985F5C7CAB /* Lulie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lulie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		54EC122016ECB8BCB3A64923 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		833D85702A54FC2DCFA363FB /* LulieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LulieApp.swift; sourceTree = "<group>"; };
+		88345F4D5957EC0807DA0F21 /* UITestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
+		8C3D2DC112BAA96564F1103F /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		9BB1B94386488BAFDC99321F /* Lulie.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Lulie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E023D4CAA75409DB23CA1295 /* LulieUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LulieUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F47B9BE8CB4C427165A52588 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FA02A70A06463D9763C549F5 /* CycleHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleHistory.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		56B965F3366E62652474AD8C /* Lulie */ = {
+		0A017F949C192CD4D85057CB /* Lulie */ = {
 			isa = PBXGroup;
 			children = (
-				D0FDCAC0CB89C3B3C9572D1F /* Core */,
-				8FD387D633B7AB2390E3C65A /* Watch */,
+				F2BEFCCEE4BF59EC4C259C0A /* Core */,
+				2BC14CC8E96777D46CAF0A0E /* Watch */,
 			);
 			path = Lulie;
 			sourceTree = "<group>";
 		};
-		751CBF99010567D043B5DA42 = {
+		2BC14CC8E96777D46CAF0A0E /* Watch */ = {
 			isa = PBXGroup;
 			children = (
-				56B965F3366E62652474AD8C /* Lulie */,
-				90CFB4B53B5F9EF91D718FC2 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		8FD387D633B7AB2390E3C65A /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				17A11221AF2FB51DB42A8CCB /* LulieApp.swift */,
-				A008A008A008A008A008A002 /* DesignSystem.swift */,
-				A007A007A007A007A007A002 /* Assets.xcassets */,
-				A009A009A009A009A009A002 /* PrivacyInfo.xcprivacy */,
+				54EC122016ECB8BCB3A64923 /* Assets.xcassets */,
+				8C3D2DC112BAA96564F1103F /* DesignSystem.swift */,
+				833D85702A54FC2DCFA363FB /* LulieApp.swift */,
+				F47B9BE8CB4C427165A52588 /* PrivacyInfo.xcprivacy */,
+				88345F4D5957EC0807DA0F21 /* UITestSupport.swift */,
 			);
 			path = Watch;
 			sourceTree = "<group>";
 		};
-		90CFB4B53B5F9EF91D718FC2 /* Products */ = {
+		A68F312CB00CA8B510488C5C = {
 			isa = PBXGroup;
 			children = (
-				DF8C531E464C9C4EDE2648C6 /* Lulie.app */,
-				A010A010A010A010A010A004 /* Lulie.app */,
+				0A017F949C192CD4D85057CB /* Lulie */,
+				AB3C7A3ED5356B6EE4D47169 /* WatchUI */,
+				DF37B8D5717E8280D8587A1A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB3C7A3ED5356B6EE4D47169 /* WatchUI */ = {
+			isa = PBXGroup;
+			children = (
+				1FD75ED9F3BB991EE3CE8A39 /* NavigationTests.swift */,
+			);
+			name = WatchUI;
+			path = Tests/WatchUI;
+			sourceTree = "<group>";
+		};
+		DF37B8D5717E8280D8587A1A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2BDA96ACDE3BA4985F5C7CAB /* Lulie.app */,
+				9BB1B94386488BAFDC99321F /* Lulie.app */,
+				E023D4CAA75409DB23CA1295 /* LulieUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		D0FDCAC0CB89C3B3C9572D1F /* Core */ = {
+		F2BEFCCEE4BF59EC4C259C0A /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				9516D44FC22E450CEB5D1AE7 /* CycleHistory.swift */,
+				FA02A70A06463D9763C549F5 /* CycleHistory.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -90,24 +122,32 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A010A010A010A010A010A005 /* LulieStore */ = {
+		032FA3883A395328783652DF /* LulieStore */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A010A010A010A010A010A006;
-			buildPhases = (A010A010A010A010A010A007 /* Resources */, A010A010A010A010A010A003 /* Embed Watch Content */, );
-			buildRules = ();
-			dependencies = (A010A010A010A010A010A008, );
+			buildConfigurationList = 9DE6B3BD30B8FE00B13DCFDB /* Build configuration list for PBXNativeTarget "LulieStore" */;
+			buildPhases = (
+				3E41D790A26AED30844AEE8E /* Sources */,
+				52D7D2B412FFF09BFAF62000 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5433240B09EC4B95B46BFEDA /* PBXTargetDependency */,
+			);
 			name = LulieStore;
-			productName = Lulie;
-			productReference = A010A010A010A010A010A004;
+			packageProductDependencies = (
+			);
+			productName = LulieStore;
+			productReference = 9BB1B94386488BAFDC99321F /* Lulie.app */;
 			productType = "com.apple.product-type.application.watchapp2-container";
 		};
-		0565F6C7DA26F0482928704E /* Lulie */ = {
+		4487AC61A7C0ECA7C6EADD74 /* Lulie */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 39082DED094B543B7F177A5B /* Build configuration list for PBXNativeTarget "Lulie" */;
+			buildConfigurationList = AFB1955CABBC1200A7220C92 /* Build configuration list for PBXNativeTarget "Lulie" */;
 			buildPhases = (
-				A008A008A008A008A008A003 /* Check Watch styling */,
-				71162CE529E90DAEDA4BB5A5 /* Sources */,
-				A007A007A007A007A007A003 /* Resources */,
+				238804633B215074C32F86A4 /* Check Watch styling */,
+				FD4747B4287E23CCD5CF2D69 /* Sources */,
+				8E2CF6496DCDF6A32BA20C3E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -117,143 +157,221 @@
 			packageProductDependencies = (
 			);
 			productName = Lulie;
-			productReference = DF8C531E464C9C4EDE2648C6 /* Lulie.app */;
+			productReference = 2BDA96ACDE3BA4985F5C7CAB /* Lulie.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E7CA3CCADB83D65567E32F82 /* LulieUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 59DA637241328F23E2F23825 /* Build configuration list for PBXNativeTarget "LulieUITests" */;
+			buildPhases = (
+				1D1C5E18F503D99D20D44820 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				69E7EBCD6C559510105C3BF0 /* PBXTargetDependency */,
+			);
+			name = LulieUITests;
+			packageProductDependencies = (
+			);
+			productName = LulieUITests;
+			productReference = E023D4CAA75409DB23CA1295 /* LulieUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		AACE5AD3943208FFB6B19277 /* Project object */ = {
+		DDAC1E862B741443EB81E503 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					0565F6C7DA26F0482928704E = {
+					032FA3883A395328783652DF = {
 						DevelopmentTeam = Q2XF2TLZ4Y;
 						ProvisioningStyle = Automatic;
 					};
-					A010A010A010A010A010A005 = {
+					4487AC61A7C0ECA7C6EADD74 = {
 						DevelopmentTeam = Q2XF2TLZ4Y;
 						ProvisioningStyle = Automatic;
+					};
+					E7CA3CCADB83D65567E32F82 = {
+						DevelopmentTeam = Q2XF2TLZ4Y;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 4487AC61A7C0ECA7C6EADD74;
 					};
 				};
 			};
-			buildConfigurationList = DEFB5A06B29D6BCD602A2291 /* Build configuration list for PBXProject "Lulie" */;
+			buildConfigurationList = 7BEFC8C46DAC5E0EAE4FE2A5 /* Build configuration list for PBXProject "Lulie" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = 751CBF99010567D043B5DA42;
+			mainGroup = A68F312CB00CA8B510488C5C;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 90CFB4B53B5F9EF91D718FC2 /* Products */;
+			productRefGroup = DF37B8D5717E8280D8587A1A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0565F6C7DA26F0482928704E /* Lulie */,
-				A010A010A010A010A010A005 /* LulieStore */,
+				4487AC61A7C0ECA7C6EADD74 /* Lulie */,
+				E7CA3CCADB83D65567E32F82 /* LulieUITests */,
+				032FA3883A395328783652DF /* LulieStore */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A010A010A010A010A010A007 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		A007A007A007A007A007A003 /* Resources */ = {
+		8E2CF6496DCDF6A32BA20C3E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A007A007A007A007A007A001 /* Assets.xcassets in Resources */,
-				A009A009A009A009A009A001 /* PrivacyInfo.xcprivacy in Resources */,
+				878FF4CFB4F68DC725BE2B7E /* Assets.xcassets in Resources */,
+				BB39C516437C880F08C470A9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		A008A008A008A008A008A003 /* Check Watch styling */ = {
+		238804633B215074C32F86A4 /* Check Watch styling */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (
+			);
+			inputFileListPaths = (
+			);
 			inputPaths = (
 				"$(SRCROOT)/Scripts/check_watch_style.py",
 				"$(SRCROOT)/Lulie/Watch",
 			);
 			name = "Check Watch styling";
-			outputPaths = ();
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/usr/bin/python3 -B \"$SRCROOT/Scripts/check_watch_style.py\" \"$SRCROOT/Lulie/Watch\"\n";
+			shellScript = "/usr/bin/python3 -B \"$SRCROOT/Scripts/check_watch_style.py\" \"$SRCROOT/Lulie/Watch\"";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		71162CE529E90DAEDA4BB5A5 /* Sources */ = {
+		1D1C5E18F503D99D20D44820 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B8D86E5CB7AD2A602AF429B3 /* CycleHistory.swift in Sources */,
-				58A9997D52ADC2F3DD85E3E2 /* LulieApp.swift in Sources */,
-				A008A008A008A008A008A001 /* DesignSystem.swift in Sources */,
+				1E097D73DDC3046DB401BE7C /* NavigationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E41D790A26AED30844AEE8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD4747B4287E23CCD5CF2D69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58A56AC3F5440B8FD8715E9F /* CycleHistory.swift in Sources */,
+				6EA64ABCCA016F7B1E7DAFE5 /* DesignSystem.swift in Sources */,
+				CB03AA995028C554F150D7E0 /* LulieApp.swift in Sources */,
+				DD0250F7C1EF76FE0362E4C2 /* UITestSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		A010A010A010A010A010A008 = {isa = PBXTargetDependency; target = 0565F6C7DA26F0482928704E; targetProxy = A010A010A010A010A010A002; };
+		5433240B09EC4B95B46BFEDA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4487AC61A7C0ECA7C6EADD74 /* Lulie */;
+			targetProxy = 59475CE29B2A22BE9D8405C2 /* PBXContainerItemProxy */;
+		};
+		69E7EBCD6C559510105C3BF0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4487AC61A7C0ECA7C6EADD74 /* Lulie */;
+			targetProxy = 3D2C0E6BCDAE4E1E68A145EB /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		A010A010A010A010A010A009 /* Debug */ = {
+		33E2D21687CB70B7062F9F39 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 0.3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid;
 				PRODUCT_NAME = Lulie;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		70373CF0ACD2EDA3F0D343C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid;
+				PRODUCT_NAME = Lulie;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		A010A010A010A010A010A010 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.3.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid;
-				PRODUCT_NAME = Lulie;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		1882B0980A47A72FB926BD6B /* Release */ = {
+		7252CB0D5EF9C44D90D09A88 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 0.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid.lulie;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		9A5BD7BB67CA89EE0782C14A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
@@ -267,7 +385,62 @@
 			};
 			name = Release;
 		};
-		6CB952023A286F13211CB884 /* Debug */ = {
+		B086742567BE5A554724CF11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		B6B225DF309BE8360D7056D0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -322,7 +495,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -330,109 +502,88 @@
 			};
 			name = Debug;
 		};
-		C0A4C21F59ADC6DDCD811DF7 /* Release */ = {
+		E13743ACEE3643BF66F84BA8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
-		FEECD67107BB7AE74F3574C8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Lulie;
-				INFOPLIST_KEY_WKWatchOnly = YES;
-				MARKETING_VERSION = 0.3.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid.lulie;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid.lulie.uitests;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = Lulie;
+			};
+			name = Release;
+		};
+		E581FE3674D9FA09C208D758 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Q2XF2TLZ4Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bjhaid.lulie.uitests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = Lulie;
 			};
 			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A010A010A010A010A010A006 = {
-			isa = XCConfigurationList;
-			buildConfigurations = (A010A010A010A010A010A009 /* Debug */, A010A010A010A010A010A010 /* Release */, );
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		39082DED094B543B7F177A5B /* Build configuration list for PBXNativeTarget "Lulie" */ = {
+		59DA637241328F23E2F23825 /* Build configuration list for PBXNativeTarget "LulieUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FEECD67107BB7AE74F3574C8 /* Debug */,
-				1882B0980A47A72FB926BD6B /* Release */,
+				E581FE3674D9FA09C208D758 /* Debug */,
+				E13743ACEE3643BF66F84BA8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		DEFB5A06B29D6BCD602A2291 /* Build configuration list for PBXProject "Lulie" */ = {
+		7BEFC8C46DAC5E0EAE4FE2A5 /* Build configuration list for PBXProject "Lulie" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				6CB952023A286F13211CB884 /* Debug */,
-				C0A4C21F59ADC6DDCD811DF7 /* Release */,
+				B6B225DF309BE8360D7056D0 /* Debug */,
+				B086742567BE5A554724CF11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9DE6B3BD30B8FE00B13DCFDB /* Build configuration list for PBXNativeTarget "LulieStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70373CF0ACD2EDA3F0D343C5 /* Debug */,
+				33E2D21687CB70B7062F9F39 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AFB1955CABBC1200A7220C92 /* Build configuration list for PBXNativeTarget "Lulie" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7252CB0D5EF9C44D90D09A88 /* Debug */,
+				9A5BD7BB67CA89EE0782C14A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = AACE5AD3943208FFB6B19277 /* Project object */;
+	rootObject = DDAC1E862B741443EB81E503 /* Project object */;
 }
